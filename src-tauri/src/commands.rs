@@ -955,6 +955,7 @@ pub async fn download_gameconfigs(
 ) -> Result<Vec<GameConfig>, String> {
     let cache_dir = state.cache_path.clone();
     let gameconfigs_cache_dir = cache_dir.join("gameconfigs");
+    std::fs::create_dir_all(gameconfigs_cache_dir.clone()).map_err(|e| e.to_string())?;
     std::fs::remove_dir_all(gameconfigs_cache_dir.clone()).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(gameconfigs_cache_dir.clone()).map_err(|e| e.to_string())?;
     let client = reqwest::Client::new();
